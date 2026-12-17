@@ -1,0 +1,25 @@
+Synthetic seven-page lease, Gemini 3.5 Flash Lite. Manual review, two runs with planning prompt revisions.
+Run 1
+201
+Is rent due from the 1st to 5th of each month? 200 answered Yes, rent is due between the first and fifth day of each month.
+Do clauses 1 through 6 prohibit pets? 200 answered Yes, pets are prohibited according to clause 3.
+What is the fee for 3 to 5 days under clause 7? 503 None {'code': 'model_unavailable', 'message': 'Gemini is temporarily unavailable. Try again later.'}
+第四条规则是什么 200 answered 第四条规则是租户需要支付电费。
+Can you explain it again in simple English? 200 answered Based on the lease, the rent is $910 per month and must be paid between the 1st and 5th of each month. The tenant is responsible for paying electricity, but water is included. Additionally, indoor smoking is not allowed.
+tell me what them is in a simple sentence from 1th to 6th 200 answered Clauses 1 to 6 specify that rent is $910 per month due on the 1st-5th, a $800 security deposit is required, pets are prohibited, the tenant pays electricity, water is included, and indoor smoking is banned.
+How much is one month's rent plus my security deposit? 503 None {'code': 'model_unavailable', 'message': 'Gemini is temporarily unavailable. Try again later.'}
+
+Run 2
+201
+Is rent due from the 1st to 5th of each month? 200 answered Yes, rent is due between the first and fifth day of each month.
+Do clauses 1 through 6 prohibit pets? 200 answered Yes, pets are prohibited according to clause 3.
+What is the fee for 3 to 5 days under clause 7? 200 not_found The lease evidence does not provide a fee for 3 to 5 days under clause 7.
+第四条规则是什么 200 answered 第四条规则是租户需支付电费。
+Can you explain it again in simple English? 200 answered In simple English, rule number 4 means that the tenant is responsible for paying the electricity bills.
+tell me what them is in a simple sentence from 1th to 6th 200 answered 1. Monthly rent is nine hundred ten dollars and is due early in the month.
+2. An eight hundred dollar security deposit must be paid and is refundable.
+3. Animals are not allowed.
+4. The renter is responsible for electricity costs.
+5. Water utility costs are covered.
+6. Smoking inside the building is not permitted.
+How much is one month's rent plus my security deposit? 200 answered $910 + $800 = $1710.00 USD.

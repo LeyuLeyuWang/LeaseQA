@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leaseqa"
+version = "0.3.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "rank-bm25==0.2.2", "pypdfium2==4.30.0", "pillow>=10.1",
+    "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20,<1",
+    "streamlit>=1.45,<2", "httpx>=0.28,<1", "pypdf>=6,<7",
+    "pydantic>=2.11,<3", "python-dotenv>=1,<2",
+    "langchain>=1.2,<2", "langchain-core>=1.2,<2", "langchain-text-splitters>=1,<2",
+    "langchain-google-genai>=4.2,<5", "langgraph>=1,<2", "langsmith>=0.4,<1",
+    "google-genai>=1,<4", "sentence-transformers>=5,<6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "reportlab>=4,<5"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "ui*", "evals*"]
+

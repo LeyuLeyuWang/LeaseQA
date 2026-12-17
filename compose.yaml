@@ -1,0 +1,24 @@
+services:
+  api:
+    build: .
+    environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      TOP_K: ${TOP_K:-4}
+      AGENT_TOOL_LIMIT: ${AGENT_TOOL_LIMIT:-8}
+      MAX_PDF_MB: ${MAX_PDF_MB:-10}
+    volumes:
+      - models:/root/.cache/huggingface
+    ports:
+      - "127.0.0.1:8000:8000"
+  ui:
+    build: .
+    command: python -m streamlit run ui/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      LEASEQA_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+volumes:
+  models:

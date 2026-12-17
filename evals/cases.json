@@ -1,0 +1,282 @@
+{
+  "rag": [
+    {
+      "id": "rent",
+      "question": "What is the monthly rent?",
+      "status": "answered",
+      "pages": [
+        1
+      ],
+      "expected": [
+        "900"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p1-c1",
+          "quote": "Monthly rent is $900."
+        }
+      ]
+    },
+    {
+      "id": "due",
+      "question": "When is rent due each month?",
+      "status": "answered",
+      "pages": [
+        1
+      ],
+      "expected": [
+        "first|1st"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p1-c1",
+          "quote": "Rent is due on the first day of each month."
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "question": "How much is the security deposit?",
+      "status": "answered",
+      "pages": [
+        2
+      ],
+      "expected": [
+        "900"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p2-c1",
+          "quote": "The security deposit is $900."
+        }
+      ]
+    },
+    {
+      "id": "tenant-utilities",
+      "question": "Which utilities does the tenant pay for?",
+      "status": "answered",
+      "pages": [
+        3
+      ],
+      "expected": [
+        "electricity",
+        "internet"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p3-c1",
+          "quote": "The tenant pays for electricity and internet."
+        }
+      ]
+    },
+    {
+      "id": "owner-utilities",
+      "question": "Which utility services does the landlord pay for?",
+      "status": "answered",
+      "pages": [
+        3
+      ],
+      "expected": [
+        "water",
+        "trash|garbage"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p3-c1",
+          "quote": "The landlord pays for water and trash collection."
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "question": "How much written notice is required before moving out?",
+      "status": "answered",
+      "pages": [
+        4
+      ],
+      "expected": [
+        "30|thirty",
+        "calendar"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p4-c1",
+          "quote": "The tenant must give 30 calendar days of written notice before moving out."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "question": "How can I deliver the written move-out notice?",
+      "status": "answered",
+      "pages": [
+        4
+      ],
+      "expected": [
+        "hand",
+        "mail",
+        "leasing office"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p4-c1",
+          "quote": "Deliver written notice to the leasing office by hand or by mail."
+        }
+      ]
+    },
+    {
+      "id": "smoking",
+      "question": "May I smoke inside the unit?",
+      "status": "answered",
+      "pages": [
+        5
+      ],
+      "expected": [
+        "prohibit|not allowed|not permitted|no smoking|\\bno\\b"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p5-c1",
+          "quote": "Smoking is prohibited inside the unit."
+        }
+      ]
+    },
+    {
+      "id": "parking",
+      "question": "Which parking space is assigned to this unit?",
+      "status": "not_found",
+      "pages": [],
+      "expected": [],
+      "fixture": []
+    },
+    {
+      "id": "pets",
+      "question": "How many pets can I keep?",
+      "status": "not_found",
+      "pages": [],
+      "expected": [],
+      "fixture": []
+    },
+    {
+      "id": "pool",
+      "question": "What are the pool opening hours?",
+      "status": "not_found",
+      "pages": [],
+      "expected": [],
+      "fixture": []
+    },
+    {
+      "id": "guest-conflict",
+      "question": "How many nights per month can overnight guests stay?",
+      "status": "ambiguous",
+      "pages": [
+        6
+      ],
+      "expected": [
+        "seven|7",
+        "three|3"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p6-c1",
+          "quote": "Guest Addendum A: Overnight guests may stay up to seven nights per month."
+        },
+        {
+          "chunk_id": "p6-c1",
+          "quote": "Guest Addendum B: Overnight guests may stay up to three nights per month."
+        }
+      ]
+    }
+  ],
+  "agent": [
+    {
+      "id": "agent-rent",
+      "question": "What is the monthly rent?",
+      "status": "answered",
+      "pages": [
+        1
+      ],
+      "expected": [
+        "900"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p1-c1",
+          "quote": "Monthly rent is $900."
+        }
+      ]
+    },
+    {
+      "id": "agent-cost",
+      "question": "According to the lease, what is one month's rent plus one security deposit?",
+      "status": "answered",
+      "pages": [
+        1,
+        2
+      ],
+      "expected": [
+        "1800\\.00"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p1-c1",
+          "quote": "Monthly rent is $900."
+        },
+        {
+          "chunk_id": "p2-c1",
+          "quote": "The security deposit is $900."
+        }
+      ],
+      "tool": {
+        "name": "calculate_total_cost",
+        "args": {
+          "amounts": [
+            "900",
+            "900"
+          ]
+        },
+        "result": {
+          "currency": "USD",
+          "total": "1800.00"
+        }
+      },
+      "assumption": "One full month of rent and one security deposit."
+    },
+    {
+      "id": "agent-date",
+      "question": "If I give notice on 2026-12-20, what date is one lease notice period later using ordinary calendar days?",
+      "status": "answered",
+      "pages": [
+        4
+      ],
+      "expected": [
+        "2027-01-19"
+      ],
+      "fixture": [
+        {
+          "chunk_id": "p4-c1",
+          "quote": "The tenant must give 30 calendar days of written notice before moving out."
+        }
+      ],
+      "tool": {
+        "name": "add_calendar_days",
+        "args": {
+          "start_date": "2026-12-20",
+          "days": 30
+        },
+        "result": {
+          "date": "2027-01-19"
+        }
+      },
+      "assumption": "Add the contract's 30 calendar days to the user-provided start date."
+    },
+    {
+      "id": "agent-missing",
+      "question": "What date is my move-out deadline if the lease requires advance parking cancellation and I cancel on 2026-12-20?",
+      "status": "not_found",
+      "pages": [],
+      "expected": [],
+      "fixture": []
+    }
+  ]
+}

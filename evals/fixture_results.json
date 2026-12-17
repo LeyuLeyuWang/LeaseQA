@@ -1,0 +1,186 @@
+{
+  "generation": "scripted fixtures",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "recall_at_4_answerable_rag": {
+    "passed": 8,
+    "total": 8
+  },
+  "rag_factual_and_conflict_correctness": {
+    "passed": 9,
+    "total": 9
+  },
+  "rag_abstention_correctness": {
+    "passed": 3,
+    "total": 3
+  },
+  "agent_factual_and_calculation_correctness": {
+    "passed": 3,
+    "total": 3
+  },
+  "agent_abstention_correctness": {
+    "passed": 1,
+    "total": 1
+  },
+  "returned_quote_validation": {
+    "passed": 14,
+    "total": 14
+  },
+  "invalid_output_cases": 0,
+  "mean_rag_runtime_ms": 135.0,
+  "mean_agent_runtime_ms": 170.1,
+  "cases": [
+    {
+      "id": "rent",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        1
+      ],
+      "elapsed_ms": 154.0
+    },
+    {
+      "id": "due",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        1
+      ],
+      "elapsed_ms": 126.9
+    },
+    {
+      "id": "deposit",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        2
+      ],
+      "elapsed_ms": 141.9
+    },
+    {
+      "id": "tenant-utilities",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        3
+      ],
+      "elapsed_ms": 143.5
+    },
+    {
+      "id": "owner-utilities",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        3
+      ],
+      "elapsed_ms": 148.0
+    },
+    {
+      "id": "notice",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        4
+      ],
+      "elapsed_ms": 121.8
+    },
+    {
+      "id": "delivery",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        4
+      ],
+      "elapsed_ms": 143.1
+    },
+    {
+      "id": "smoking",
+      "mode": "rag",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        5
+      ],
+      "elapsed_ms": 125.9
+    },
+    {
+      "id": "parking",
+      "mode": "rag",
+      "failures": [],
+      "status": "not_found",
+      "cited_pages": [],
+      "elapsed_ms": 134.7
+    },
+    {
+      "id": "pets",
+      "mode": "rag",
+      "failures": [],
+      "status": "not_found",
+      "cited_pages": [],
+      "elapsed_ms": 131.9
+    },
+    {
+      "id": "pool",
+      "mode": "rag",
+      "failures": [],
+      "status": "not_found",
+      "cited_pages": [],
+      "elapsed_ms": 124.0
+    },
+    {
+      "id": "guest-conflict",
+      "mode": "rag",
+      "failures": [],
+      "status": "ambiguous",
+      "cited_pages": [
+        6
+      ],
+      "elapsed_ms": 124.1
+    },
+    {
+      "id": "agent-rent",
+      "mode": "agent",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        1
+      ],
+      "elapsed_ms": 145.7
+    },
+    {
+      "id": "agent-cost",
+      "mode": "agent",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        1,
+        2
+      ],
+      "elapsed_ms": 156.9
+    },
+    {
+      "id": "agent-date",
+      "mode": "agent",
+      "failures": [],
+      "status": "answered",
+      "cited_pages": [
+        4
+      ],
+      "elapsed_ms": 187.4
+    },
+    {
+      "id": "agent-missing",
+      "mode": "agent",
+      "failures": [],
+      "status": "not_found",
+      "cited_pages": [],
+      "elapsed_ms": 190.3
+    }
+  ]
+}

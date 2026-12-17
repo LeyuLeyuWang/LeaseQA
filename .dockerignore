@@ -1,0 +1,8 @@
+**
+!pyproject.toml
+!app/
+!app/*.py
+!ui/
+!ui/*.py
+**/__pycache__/
+**/.env
